@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalá Ascend</title>
+<meta name="description" content="Ascend es una app de gimnasio que te dice qué hacer cada día. Está en prueba y hoy es gratis. Acá la instalás en Android o en iPhone.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080c">
+<meta property="og:title" content="Instalá Ascend">
+<meta property="og:description" content="La app de gimnasio que te dice qué hacer cada día. Está en prueba y hoy es gratis.">
+<meta property="og:image" content="https://myazlle.github.io/ascend-prueba/icon-512.png">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Space Grotesk"; font-weight: 500; font-display: swap; src: url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Inter Variable"; font-weight: 100 900; font-display: swap; src: url(fonts/inter-latin-wght-normal.woff2) format("woff2"); }
+
+  :root {
+    --bg: #07080c;
+    --surface: #151821;
+    --line: rgba(255, 255, 255, 0.14);
+    --text: #f3f4f8;
+    --text-2: #a7acbd;
+    --gold: #f5b841;
+    --gold-2: #ffd27a;
+    --on-gold: #1a1203;
+    --display: "Space Grotesk", "Inter Variable", system-ui, sans-serif;
+    --ui: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg) radial-gradient(120% 34rem at 50% -8rem, rgba(245, 184, 65, 0.1), transparent 60%) no-repeat;
+    color: var(--text);
+    font: 400 1.0625rem/1.55 var(--ui);
+  }
+  main { max-width: 35rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+  [hidden] { display: none !important; }
+  a { color: var(--gold-2); text-underline-offset: 0.2em; }
+  :focus-visible { outline: 3px solid var(--gold-2); outline-offset: 3px; border-radius: 6px; }
+
+  .brand { display: flex; align-items: center; gap: 0.75rem; font: 700 1.25rem/1 var(--display); letter-spacing: -0.01em; }
+  .brand img { width: 2.75rem; height: 2.75rem; border-radius: 0.7rem; }
+
+  .countdown { margin: 3.5rem 0 0; font: 500 1.0625rem/1.3 var(--display); color: var(--gold); }
+  h1 {
+    margin: 0.5rem 0 0;
+    font: 700 clamp(3.1rem, 15.5vw, 5.25rem)/0.92 var(--display);
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .countdown[hidden] + h1 { margin-top: 3.5rem; }
+  .lead { margin: 1.5rem 0 0; font-size: 1.125rem; color: var(--text-2); max-width: 30rem; }
+  .lead b { color: var(--text); font-weight: 600; }
+
+  .switch { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; margin: 2.5rem 0 0; padding: 0.25rem; background: var(--surface); border-radius: 1rem; }
+  .switch button {
+    appearance: none; border: 0; cursor: pointer;
+    min-height: 3rem; border-radius: 0.75rem;
+    background: transparent; color: var(--text-2);
+    font: 500 1.0625rem/1 var(--display);
+  }
+  .switch button[aria-pressed="true"] { background: var(--text); color: var(--bg); font-weight: 700; }
+  .desktop-note { margin: 0.75rem 0 0; font-size: 0.9375rem; color: var(--text-2); }
+
+  .panel h2 { margin: 3rem 0 0; font: 700 1.5rem/1.15 var(--display); letter-spacing: -0.02em; }
+  .js .panel h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .steps { list-style: none; margin: 0.75rem 0 0; padding: 0; counter-reset: paso; }
+  .steps > li {
+    counter-increment: paso;
+    display: grid; grid-template-columns: 3.25rem 1fr; column-gap: 0.25rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .steps > li::before {
+    content: counter(paso);
+    font: 700 3.25rem/0.85 var(--display); letter-spacing: -0.04em;
+    color: var(--gold);
+  }
+  .steps h3 { margin: 0; font: 700 1.3125rem/1.2 var(--display); letter-spacing: -0.015em; }
+  .steps p { margin: 0.5rem 0 0; color: var(--text-2); }
+  .steps p b { color: var(--text); font-weight: 600; }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 3.5rem; margin: 1rem 0 0; padding: 0.75rem 1.25rem;
+    border-radius: 0.875rem;
+    background: var(--gold); color: var(--on-gold);
+    font: 700 1.0625rem/1.2 var(--display); text-decoration: none;
+  }
+  .btn:active { background: var(--gold-2); }
+  .btn--quiet { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn--quiet:active { background: var(--surface); }
+  .steps .hint { font-size: 0.9375rem; }
+  .inapp { margin: 1.25rem 0 0; padding: 0.875rem 1rem; border-radius: 0.75rem; background: rgba(245, 184, 65, 0.13); color: var(--gold-2); font-size: 0.9375rem; }
+  .missing { margin: 2rem 0 0; font-size: 1.125rem; }
+
+  .after { margin: 1.5rem 0 0; color: var(--text-2); font-size: 0.9375rem; }
+  footer { margin: 3.5rem 0 0; color: var(--text-2); font-size: 0.9375rem; }
+  footer p { margin: 0 0 0.75rem; }
+  footer .ask { color: var(--text); font-size: 1.0625rem; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="icon.png" alt="" width="44" height="44">Ascend</div>
+
+  <p class="countdown" id="countdown" hidden></p>
+  <h1>Instalá Ascend</h1>
+  <p class="lead">Soy Maxi, el del video. Ascend la hice yo y todavía no está en las tiendas: <b>está en prueba y hoy es gratis</b>. Se instala con la prueba oficial de Google o de Apple: son un par de pasos más que una app común.</p>
+
+  <div class="switch" id="switch" hidden>
+    <button type="button" data-os="android" aria-pressed="true" aria-controls="android">Android</button>
+    <button type="button" data-os="iphone" aria-pressed="false" aria-controls="iphone">iPhone</button>
+  </div>
+  <p class="desktop-note" id="desktop-note" hidden>Abrí esta página en el teléfono donde la querés instalar.</p>
+
+  <p class="inapp" id="inapp" hidden></p>
+
+  <section class="panel" id="android">
+    <h2>En Android</h2>
+    <p class="missing" id="missing-android" hidden>La prueba de Android todavía no está abierta. Escribime por Instagram a <a href="https://www.instagram.com/probandoconmaxi/">@probandoconmaxi</a> y te sumo.</p>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Sumate al grupo de prueba</h3>
+          <p>Entrá con la cuenta de Google que usás en el Play Store y tocá <b>Unirse al grupo</b>. Es lo que le avisa a Google que podés probarla.</p>
+          <!-- Link del Grupo de Google (groups.google.com/g/...): pegarlo en href. Vacío = se muestra el aviso de arriba. -->
+          <a class="btn" id="link-android" href="https://groups.google.com/g/ascend-prueba">Sumarme al grupo</a>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Aceptá la prueba</h3>
+          <p>Se abre una página de Google Play: tocá el botón para unirte a la prueba (en inglés dice <b>Become a tester</b>). Si dice que la app no está disponible, abrilo de nuevo más tarde: Google puede tardar unas horas en ver que te sumaste al grupo.</p>
+          <a class="btn" id="link-android-optin" href="https://play.google.com/apps/testing/ar.ascend.app">Aceptar la prueba</a>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Instalala desde Google Play</h3>
+          <p>Se instala como cualquier app. Para empezar a usarla no hace falta crear una cuenta.</p>
+          <a class="btn btn--quiet" href="https://play.google.com/store/apps/details?id=ar.ascend.app">Ver Ascend en Google Play</a>
+        </div>
+      </li>
+    </ol>
+    <p class="after">Las versiones nuevas te llegan por Google Play, como cualquier app.</p>
+  </section>
+
+  <section class="panel" id="iphone">
+    <h2>En iPhone</h2>
+    <p class="missing" id="missing-iphone" hidden>La invitación para iPhone todavía no tiene link público. Escribime por Instagram a <a href="https://www.instagram.com/probandoconmaxi/">@probandoconmaxi</a> y te la mando.</p>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Instalá TestFlight</h3>
+          <p>Es la app de Apple para probar apps antes de que salgan a la tienda. Es gratis.</p>
+          <a class="btn btn--quiet" href="https://apps.apple.com/app/testflight/id899247664">Ver TestFlight en el App Store</a>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Abrí la invitación</h3>
+          <p>Se abre TestFlight con Ascend. Tocá <b>Aceptar</b> y después <b>Instalar</b>.</p>
+          <!-- Enlace público de TestFlight: pegarlo en href. Vacío = se muestra el aviso de abajo. -->
+          <a class="btn" id="link-iphone" href="https://testflight.apple.com/join/4gJEjzH6">Sumarme a la prueba de Ascend</a>
+        </div>
+      </li>
+    </ol>
+    <p class="after">Las versiones nuevas te llegan por TestFlight.</p>
+  </section>
+
+  <footer>
+    <p class="ask">¿Algo no anda, o le falta algo? Escribime por Instagram a <a href="https://www.instagram.com/probandoconmaxi/">@probandoconmaxi</a>. Lo que más se repite, lo hago.</p>
+    <p>Sin cuenta, lo que cargás queda solo en tu teléfono. El detalle está en la <a href="https://myazlle.github.io/ascend-legal/">página de privacidad</a>.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var ua = navigator.userAgent || '';
+
+  // Links que faltan: se esconde el botón y se muestra a quién escribirle.
+  ['android', 'iphone'].forEach(function (os) {
+    var a = document.getElementById('link-' + os);
+    if (!a.getAttribute('href')) {
+      var panel = document.getElementById(os);
+      panel.querySelector('.steps').hidden = true;
+      panel.querySelector('.after').hidden = true;
+      document.getElementById('missing-' + os).hidden = false;
+    }
+  });
+
+  // Android o iPhone: se abre el que corresponde al teléfono.
+  var isIphone = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var sw = document.getElementById('switch');
+  var buttons = sw.querySelectorAll('button');
+  function show(os) {
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.os === os)); });
+    document.getElementById('android').hidden = os !== 'android';
+    document.getElementById('iphone').hidden = os !== 'iphone';
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.os); }); });
+  sw.hidden = false;
+  show(isIphone ? 'iphone' : 'android');
+  if (!isIphone && !isAndroid) document.getElementById('desktop-note').hidden = false;
+
+  // Navegador interno de Instagram, TikTok o Facebook: ahí no está abierta la cuenta de Google ni la tienda.
+  var inapp = /Instagram/.test(ua) ? 'Instagram' : /musical_ly|BytedanceWebview|TikTok/i.test(ua) ? 'TikTok' : /FBAN|FBAV/.test(ua) ? 'Facebook' : '';
+  if (inapp && (isAndroid || isIphone)) {
+    document.getElementById('inapp').textContent = isAndroid
+      ? 'Estás en el navegador de ' + inapp + ', donde no tenés abierta tu cuenta de Google. Tocá los tres puntitos de arriba y abrí esta página en Chrome antes de seguir.'
+      : 'Estás en el navegador de ' + inapp + '. Si algún botón no abre nada, tocá los tres puntitos de arriba y abrí esta página en Safari.';
+    document.getElementById('inapp').hidden = false;
+  }
+
+  // Cuenta regresiva al 21/12/2026, la fecha del video. Después de ese día no se muestra.
+  var now = new Date();
+  var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var days = Math.round((Date.UTC(2026, 11, 21) - today) / 86400000);
+  if (days > 0) {
+    var el = document.getElementById('countdown');
+    el.textContent = days === 1 ? 'Falta 1 día para el verano.' : 'Faltan ' + days + ' días para el verano.';
+    el.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
